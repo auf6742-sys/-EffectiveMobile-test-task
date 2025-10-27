@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <style name="TitleTextAppearance" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">#F2F2F3</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="label_text">
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textColor">#F2F2F3</item>
+    </style>
+    <style name="label_text_">
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textColor">#F2F2F3</item>
+    </style>
+</resources>

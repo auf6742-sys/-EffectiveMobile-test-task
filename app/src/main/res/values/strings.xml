@@ -1,3 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">EffectiveMobile</string>
+    <string name="app_name" translatable="false">IT Courses</string>
+    <string name="title">Тысячи курсов\nв одном месте</string>
+    <string name="label_text" translatable="false">С Администрирование</string>
+    <string name="label_text1" translatable="false"> RabbitMQ </string>
+    <string name="label_text2">\u00d0\u00a2\u00d1\u0080\u00d0\u00b0\u00d1\u0084\u00d0\u00b8\u00d0\u00ba</string>
+    <string name="label_text3">
+\u00d0\u009a\u00d0\u00be\u00d0\u00bd\u00d1\u0082\u00d0\u00b5\u00d0\u00bd\u00d1\u0082 \u00d0\u00bc\u00d0\u00b0\u00d1\u0080\u00d0\u00ba\u00d0\u00b5\u00d1\u0082\u00d0\u00b8\u00d0\u00bd\u00d0\u00b3
+</string>
 </resources>
