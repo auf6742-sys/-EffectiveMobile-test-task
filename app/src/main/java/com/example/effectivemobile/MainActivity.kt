@@ -1,12 +1,13 @@
 package com.example.effectivemobile
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.size
+
 import androidx.lifecycle.lifecycleScope
 import com.example.network.FormattedCourse
 import com.example.viewmodel.Shared
@@ -32,11 +33,16 @@ class MainActivity : AppCompatActivity() {
         sortBy()
         viewModel.loadCourse()
         observer()
-
-
-
-
+        val vector1: ImageView = findViewById(R.id.vector1)
+        vector1.setOnClickListener {
+            val intent = Intent(this, FavouriteActivity::class.java)
+            startActivity(intent)
+        }
     }
+
+
+
+
 
     private fun observer() {
         lifecycleScope.launch {
@@ -184,7 +190,6 @@ imageViewsaved.setOnClickListener {
 
             vector.setColorFilter(Color.parseColor("#FFFFFF"))
             label_text_account.setTextColor(Color.parseColor("#FFFFFF"))
-
         }
 
         backround()
