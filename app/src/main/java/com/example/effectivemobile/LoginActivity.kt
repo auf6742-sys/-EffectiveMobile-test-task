@@ -69,6 +69,7 @@ buttonvxod.alpha = 0.5f
         }
         buttonvxod.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
         }
 
 

@@ -1,0 +1,1461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="360dp"
+    android:layout_height="800dp"
+    android:background="#151515"
+    tools:context=".MainActivity">
+
+    <RelativeLayout
+        android:id="@+id/search"
+        android:layout_width="328dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="56dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <RelativeLayout
+            android:id="@+id/search_bar__"
+            android:layout_width="264dp"
+            android:layout_height="56dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/search_bar"
+            android:clipToOutline="true">
+
+            <RelativeLayout
+                android:id="@+id/state_layer__"
+                android:layout_width="264dp"
+                android:layout_height="56dp">
+
+                <RelativeLayout
+                    android:id="@+id/content_"
+                    android:layout_width="208dp"
+                    android:layout_height="48dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginStart="0dp"
+                    android:layout_toEndOf="@+id/icon_search__">
+
+                    <TextView
+                        android:id="@+id/supporting_"
+                        android:layout_width="112dp"
+                        android:layout_height="18dp"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginStart="0dp"
+                        android:layout_marginEnd="100dp"
+                        android:layout_marginBottom="12dp"
+                        android:alpha="0.5"
+                        android:fontFamily="@font/roboto_regular"
+                        android:gravity="top"
+                        android:includeFontPadding="false"
+                        android:lineHeight="18sp"
+                        android:lineSpacingExtra="2sp"
+                        android:text="@string/supporting_"
+                        android:textAppearance="@style/supporting_"
+                        android:translationY="-0.8sp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/icon_search__"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true">
+
+                    <RelativeLayout
+                        android:id="@+id/search_1__"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginTop="12dp">
+
+                        <View
+                            android:id="@+id/vector__"
+                            android:layout_width="20dp"
+                            android:layout_height="22dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginTop="2dp"
+                            android:background="@drawable/vectorsearch" />
+                    </RelativeLayout>
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/filter_bttn"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="272dp"
+            android:layout_marginBottom="0dp"
+            android:background="@drawable/filter_bttn"
+            android:clipToOutline="true">
+
+            <RelativeLayout
+                android:id="@+id/funnel"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp">
+
+                <View
+                    android:id="@+id/vector_"
+                    android:layout_width="16dp"
+                    android:layout_height="20dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="2.01dp"
+                    android:background="@drawable/vectorfiltr_" />
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/sort"
+        android:layout_width="156dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="188dp"
+        android:layout_marginTop="128dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/text"
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:layout_marginStart="0dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="right|top"
+            android:includeFontPadding="true"
+            android:letterSpacing="0.007"
+            android:lineHeight="20sp"
+            android:lineSpacingExtra="4sp"
+            android:text=" По дате добавления"
+            android:textAlignment="textStart"
+            android:textAppearance="@style/text"
+            android:textSize="14sp"
+            android:translationY="-1.8sp" />
+
+        <RelativeLayout
+            android:id="@+id/arrow_down_"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="1dp"
+            android:layout_marginBottom="0dp">
+
+
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="14dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2.4dp"
+                android:layout_marginBottom="1.34dp"
+                android:src="@drawable/vectorfiltr" />
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/content"
+        android:layout_width="328dp"
+        android:layout_height="740dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="164dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <RelativeLayout
+            android:id="@+id/course_1"
+            android:layout_width="328dp"
+            android:layout_height="236dp"
+            android:background="@drawable/course_1"
+            android:clipToOutline="true">
+
+            <RelativeLayout
+                android:id="@+id/bottom_sect"
+                android:layout_width="300dp"
+                android:layout_height="90dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginTop="130dp">
+
+                <RelativeLayout
+                    android:id="@+id/button_more"
+                    android:layout_width="82dp"
+                    android:layout_height="16dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginLeft="218dp"
+                    android:layout_marginTop="73dp">
+
+                    <TextView
+                        android:id="@+id/some_id3"
+                        android:layout_width="67dp"
+                        android:layout_height="15dp"
+                        android:fontFamily="@font/roboto_semibold"
+                        android:gravity="top"
+                        android:lineSpacingExtra="1sp"
+                        android:text="Подробнее"
+                        android:textAppearance="@style/some_id"
+                        android:translationY="-0.47sp" />
+
+                    <RelativeLayout
+                        android:id="@+id/arrow_right"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="0dp"
+                        android:layout_marginBottom="0dp"
+                        android:layout_toEndOf="@+id/some_id3">
+
+                        <ImageView
+                            android:id="@+id/imageView2"
+                            android:layout_width="8dp"
+                            android:layout_height="6.67dp"
+                            android:layout_alignParentTop="true"
+                            android:layout_alignParentEnd="true"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginLeft="4.01dp"
+                            android:layout_marginTop="4.66dp"
+                            android:layout_marginEnd="3dp"
+                            android:layout_marginBottom="2dp"
+                            android:src="@drawable/vector3" />
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/info"
+                    android:layout_width="296dp"
+                    android:layout_height="90dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentBottom="true">
+
+
+                    <RelativeLayout
+                        android:id="@+id/info2"
+                        android:layout_width="296dp"
+                        android:layout_height="60dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginBottom="0dp">
+
+                        <TextView
+                            android:id="@+id/description"
+                            android:layout_width="296dp"
+                            android:layout_height="32dp"
+                            android:alpha="0.7"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/roboto_regular"
+                            android:gravity="top"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.04"
+                            android:lineHeight="16sp"
+                            android:lineSpacingExtra="2sp"
+                            android:maxLines="2"
+                            android:text="Освойте backend-разработку и программирование на Java, фреймворки Spring и Maven, работу с базами данных и API. Создайте свой собственный проект, собрав портфолио и став востребованным специалистом для любой IT компании."
+                            android:textAppearance="@style/description"
+                            android:textSize="12sp"
+                            android:textStyle="normal"
+                            android:translationY="-0.97sp" />
+
+                        <TextView
+                            android:id="@+id/price"
+                            android:layout_width="66dp"
+                            android:layout_height="18dp"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginBottom="0dp"
+                            android:fontFamily="@font/roboto_medium"
+                            android:gravity="top"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.011"
+                            android:lineHeight="18sp"
+                            android:text="999 ₽"
+                            android:textAppearance="@style/price1"
+                            android:textColor="@color/white"
+                            android:textSize="16sp"
+                            android:textStyle="normal" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/title"
+                        android:layout_width="296dp"
+                        android:layout_height="18dp"
+                        android:fontFamily="@font/roboto_medium"
+                        android:gravity="top"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.015"
+                        android:lineHeight="18sp"
+                        android:lineSpacingExtra="-1sp"
+                        android:text="Java-разработчик с нуля"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="normal" />
+
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/top_section"
+                android:layout_width="328dp"
+                android:layout_height="114dp"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true">
+
+                <ImageView
+                    android:id="@+id/imageView4"
+                    android:layout_width="328dp"
+                    android:layout_height="114dp"
+                    android:src="@drawable/cover" />
+
+                <RelativeLayout
+                    android:id="@+id/info52"
+                    android:layout_width="137dp"
+                    android:layout_height="22dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginTop="84dp">
+
+                    <RelativeLayout
+                        android:id="@+id/info_two"
+                        android:layout_width="87dp"
+                        android:layout_height="22dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="0dp"
+                        android:background="@drawable/info_3">
+
+                        <TextView
+                            android:id="@+id/some_id11"
+                            android:layout_width="80dp"
+                            android:layout_height="14dp"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginBottom="5dp"
+                            android:fontFamily="@font/roboto_regular"
+                            android:gravity="top"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.04"
+                            android:lineHeight="14sp"
+                            android:text="22 Мая 2024"
+                            android:textAppearance="@style/some_id"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="normal"
+                            android:typeface="normal" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/info_52"
+                        android:layout_width="46dp"
+                        android:layout_height="22dp"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginStart="0dp"
+                        android:layout_marginBottom="0dp"
+                        android:background="@drawable/info_52">
+
+                        <RelativeLayout
+                            android:id="@+id/frame_904"
+                            android:layout_width="34dp"
+                            android:layout_height="14dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginBottom="4dp">
+
+                            <TextView
+                                android:id="@+id/some_id"
+                                android:layout_width="18dp"
+                                android:layout_height="14dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_marginEnd="0dp"
+                                android:gravity="top"
+                                android:includeFontPadding="false"
+                                android:lineSpacingExtra="0sp"
+                                android:paddingTop="0dp"
+                                android:paddingBottom="0dp"
+                                android:text="4.9"
+                                android:textAppearance="@style/some_id"
+                                android:textColor="@color/white" />
+
+                            <RelativeLayout
+                                android:id="@+id/star_fill2"
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
+                                android:layout_alignParentStart="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginStart="0dp"
+                                android:layout_marginBottom="1dp">
+
+                                <ImageView
+                                    android:id="@+id/imageView9"
+                                    android:layout_width="10dp"
+                                    android:layout_height="9.58dp"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_alignParentTop="true"
+                                    android:layout_marginStart="1.01dp"
+                                    android:layout_marginTop="1.22dp"
+                                    android:src="@drawable/vectorzvezd" />
+                            </RelativeLayout>
+
+                        </RelativeLayout>
+
+
+                    </RelativeLayout>
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/bookmark1"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginLeft="292dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bookmark">
+
+
+                    <RelativeLayout
+                        android:id="@+id/bookmark"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginEnd="6dp"
+                        android:layout_marginBottom="6dp">
+
+                        <ImageView
+                            android:id="@+id/imageViewsaved"
+                            android:layout_width="10.67dp"
+                            android:layout_height="13.33dp"
+                            android:layout_marginLeft="2.67dp"
+                            android:layout_marginTop="1.34dp"
+                            android:src="@drawable/icons8_bookmark_48" />
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/course_2"
+            android:layout_width="328dp"
+            android:layout_height="236dp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="249dp"
+            android:background="@drawable/course_2"
+            android:clipToOutline="true">
+
+
+            <RelativeLayout
+                android:id="@+id/top_section2"
+                android:layout_width="328dp"
+                android:layout_height="114dp">
+
+                <ImageView
+                    android:id="@+id/imageView7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/cover2" />
+
+                <RelativeLayout
+                    android:id="@+id/bookmark2"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginLeft="292dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bookmark">
+
+                    <RelativeLayout
+                        android:id="@+id/bookmark52"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginEnd="6dp"
+                        android:layout_marginBottom="6dp">
+
+                        <ImageView
+                            android:id="@+id/imageView10"
+                            android:layout_width="10.67dp"
+                            android:layout_height="13.33dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginStart="2.67dp"
+                            android:layout_marginTop="1.34dp"
+                            android:src="@drawable/icons8_bookmark_48" />
+                    </RelativeLayout>
+
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/info3"
+                    android:layout_width="169dp"
+                    android:layout_height="22dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginTop="84dp">
+
+                    <RelativeLayout
+                        android:id="@+id/info_3"
+                        android:layout_width="46dp"
+                        android:layout_height="22dp"
+                        android:layout_marginEnd="95dp"
+                        android:layout_marginBottom="0dp"
+                        android:background="@drawable/info_04">
+
+                        <RelativeLayout
+                            android:id="@+id/frame_903"
+                            android:layout_width="34dp"
+                            android:layout_height="14dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginBottom="4dp">
+
+                            <TextView
+                                android:id="@+id/some_id10"
+                                android:layout_width="18dp"
+                                android:layout_height="14dp"
+                                android:layout_marginStart="3dp"
+                                android:layout_toEndOf="@+id/star_fill"
+                                android:gravity="top"
+                                android:includeFontPadding="false"
+                                android:letterSpacing="0.04"
+                                android:lineSpacingExtra="0sp"
+                                android:paddingTop="0dp"
+                                android:paddingBottom="0dp"
+
+                                android:text="@string/some_id10"
+                                android:textAppearance="@style/some_id10" />
+
+                            <RelativeLayout
+                                android:id="@+id/star_fill"
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
+                                android:layout_alignParentStart="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginStart="0dp"
+                                android:layout_marginBottom="1dp">
+
+                                <ImageView
+                                    android:id="@+id/imageView8"
+                                    android:layout_width="10dp"
+                                    android:layout_height="9.58dp"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_alignParentTop="true"
+                                    android:layout_marginStart="1.01dp"
+                                    android:layout_marginTop="1.22dp"
+                                    android:src="@drawable/vectorzvezd" />
+                            </RelativeLayout>
+
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/info_4"
+                        android:layout_width="119dp"
+                        android:layout_height="22dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginEnd="0dp"
+                        android:layout_marginBottom="0dp"
+                        android:background="@drawable/info_3">
+
+                        <TextView
+                            android:id="@+id/some_id2"
+                            android:layout_width="107dp"
+                            android:layout_height="14dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginEnd="5dp"
+                            android:layout_marginBottom="5dp"
+                            android:fontFamily="@font/roboto_regular"
+                            android:gravity="top"
+                            android:lineSpacingExtra="0sp"
+                            android:text="10 Сентября 2024"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+
+
+                    </RelativeLayout>
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/bottom_sect3"
+                android:layout_width="300dp"
+                android:layout_height="90dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginTop="130dp">
+
+                <RelativeLayout
+                    android:id="@+id/button_more6"
+                    android:layout_width="82dp"
+                    android:layout_height="16dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginStart="218dp"
+                    android:layout_marginLeft="218dp"
+                    android:layout_marginTop="73dp">
+
+                    <RelativeLayout
+                        android:id="@+id/arrow_right6"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="0dp">
+
+                        <ImageView
+                            android:id="@+id/imageView6"
+                            android:layout_width="8dp"
+                            android:layout_height="6.67dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginStart="4.01dp"
+                            android:layout_marginTop="4.66dp"
+                            android:src="@drawable/vector3" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/some_id8"
+                        android:layout_width="67dp"
+                        android:layout_height="15dp"
+                        android:fontFamily="@font/roboto_semibold"
+                        android:gravity="top"
+                        android:lineSpacingExtra="1sp"
+                        android:text="Подробнее"
+                        android:textAppearance="@style/some_id"
+                        android:textColor="#12B956"
+                        android:translationY="-0.47sp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/info6"
+                    android:layout_width="296dp"
+                    android:layout_height="90dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginLeft="0dp">
+
+
+                    <TextView
+                        android:id="@+id/title6"
+                        android:layout_width="139dp"
+                        android:layout_height="18dp"
+                        android:fontFamily="@font/roboto_medium"
+                        android:gravity="top"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.015"
+                        android:lineHeight="18sp"
+                        android:lineSpacingExtra="-1sp"
+                        android:text="3D-дженералист"
+                        android:textAppearance="@style/title6"
+                        android:textStyle="normal" />
+
+                    <RelativeLayout
+                        android:id="@+id/info7"
+                        android:layout_width="296dp"
+                        android:layout_height="60dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginBottom="0dp">
+
+                        <TextView
+                            android:id="@+id/price2"
+                            android:layout_width="66dp"
+                            android:layout_height="18dp"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginBottom="0dp"
+                            android:fontFamily="@font/roboto_medium"
+                            android:gravity="top"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.013"
+                            android:lineHeight="18sp"
+                            android:text="12 000 ₽"
+                            android:textAppearance="@style/price2"
+                            android:textSize="16sp"
+                            android:textStyle="normal" />
+
+                        <TextView
+                            android:id="@+id/description2"
+                            android:layout_width="296dp"
+                            android:layout_height="32dp"
+                            android:alpha="0.7"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/roboto_regular"
+                            android:gravity="top"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.04"
+                            android:lineHeight="16sp"
+                            android:lineSpacingExtra="2sp"
+                            android:maxLines="2"
+
+                            android:text="Освой профессию 3D-дженералиста и стань универсальным специалистом, который умеет создавать 3D-модели, текстуры и анимации, а также может строить карьеру в геймдеве, кино, рекламе или дизайне. "
+                            android:textAppearance="@style/description"
+                            android:textSize="12sp"
+                            android:textStyle="normal"
+                            android:translationY="-0.97sp" />
+                    </RelativeLayout>
+
+
+                </RelativeLayout>
+
+            </RelativeLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/course_3"
+            android:layout_width="328dp"
+            android:layout_height="236dp"
+            android:layout_alignBottom="@+id/course_2"
+            android:layout_marginBottom="-255dp"
+            android:background="@drawable/course_3"
+            android:clipToOutline="true">
+
+
+            <RelativeLayout
+                android:id="@+id/top_section3"
+                android:layout_width="328dp"
+                android:layout_height="114dp"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true">
+
+                <ImageView
+                    android:id="@+id/imageView11"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginEnd="0dp"
+                    android:layout_marginBottom="0dp"
+                    android:src="@drawable/coverdown" />
+
+                <RelativeLayout
+                    android:id="@+id/bookmark_01"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginLeft="292dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bookmark">
+
+                    <RelativeLayout
+                        android:id="@+id/bookmark001"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginEnd="6dp"
+                        android:layout_marginBottom="6dp">
+
+                        <ImageView
+                            android:id="@+id/imageView13"
+                            android:layout_width="10.67dp"
+                            android:layout_height="13.33dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginStart="2.67dp"
+                            android:layout_marginTop="1.34dp"
+                            android:src="@drawable/icons8_bookmark_48" />
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/info_01"
+                    android:layout_width="152dp"
+                    android:layout_height="22dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginTop="84dp">
+
+                    <RelativeLayout
+                        android:id="@+id/info_05"
+                        android:layout_width="102dp"
+                        android:layout_height="22dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="0dp"
+                        android:layout_marginBottom="4dp"
+                        android:layout_toEndOf="@+id/info_2"
+                        android:background="@drawable/info_3">
+
+                        <TextView
+                            android:id="@+id/some_id5"
+                            android:layout_width="90dp"
+                            android:layout_height="14dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentEnd="true"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginStart="0dp"
+                            android:layout_marginEnd="5dp"
+                            android:layout_marginBottom="5dp"
+                            android:fontFamily="@font/roboto_regular"
+                            android:gravity="top"
+                            android:lineSpacingExtra="0sp"
+                            android:text="9 Августа 2024"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/info_2"
+                        android:layout_width="46dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/info_04">
+
+                        <RelativeLayout
+                            android:id="@+id/frame_905"
+                            android:layout_width="34dp"
+                            android:layout_height="14dp"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginBottom="4dp">
+
+                            <RelativeLayout
+                                android:id="@+id/star_fill1"
+                                android:layout_width="12dp"
+                                android:layout_height="12dp">
+
+                                <ImageView
+                                    android:id="@+id/imageView12"
+                                    android:layout_width="10dp"
+                                    android:layout_height="9.58dp"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_alignParentTop="true"
+                                    android:layout_marginStart="1.01dp"
+                                    android:layout_marginTop="1.22dp"
+                                    android:src="@drawable/vectorzvezd" />
+                            </RelativeLayout>
+
+                            <TextView
+                                android:id="@+id/some_id4"
+                                android:layout_width="18dp"
+                                android:layout_height="14dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_marginStart="3dp"
+                                android:layout_marginEnd="0dp"
+                                android:layout_toEndOf="@+id/star_fill"
+                                android:gravity="top"
+                                android:includeFontPadding="false"
+                                android:letterSpacing="0.04"
+                                android:lineSpacingExtra="0sp"
+                                android:paddingTop="0dp"
+                                android:paddingBottom="0dp"
+                                android:text="@string/some_id4"
+                                android:textAppearance="@style/some_id4"
+                                tools:ignore="NotSibling" />
+
+                        </RelativeLayout>
+
+
+                    </RelativeLayout>
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/bottom_sect_3"
+                android:layout_width="300dp"
+                android:layout_height="90dp"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginLeft="16dp"
+                android:layout_marginTop="130dp">
+
+
+                <RelativeLayout
+                    android:id="@+id/button_more2"
+                    android:layout_width="82dp"
+                    android:layout_height="16dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginStart="218dp"
+                    android:layout_marginTop="73dp">
+
+                    <TextView
+                        android:id="@+id/some_id22"
+                        android:layout_width="67dp"
+                        android:layout_height="15dp"
+                        android:fontFamily="@font/roboto_semibold"
+                        android:gravity="top"
+                        android:lineSpacingExtra="1sp"
+                        android:text="Подробнее"
+                        android:textAppearance="@style/some_id"
+                        android:translationY="-0.47sp" />
+
+                    <RelativeLayout
+                        android:id="@+id/arrow_right22"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="0dp">
+
+                        <ImageView
+                            android:id="@+id/imageView14"
+                            android:layout_width="8dp"
+                            android:layout_height="6.67dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginStart="4.01dp"
+                            android:layout_marginTop="4.66dp"
+                            android:src="@drawable/vector3" />
+                    </RelativeLayout>
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/info10"
+                    android:layout_width="296dp"
+                    android:layout_height="90dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginTop="0dp">
+
+
+                    <RelativeLayout
+                        android:id="@+id/info_1"
+                        android:layout_width="296dp"
+                        android:layout_height="60dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginBottom="0dp">
+
+                        <TextView
+                            android:id="@+id/description_02"
+                            android:layout_width="296dp"
+                            android:layout_height="32dp"
+                            android:alpha="0.7"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/roboto_regular"
+                            android:gravity="top"
+                            android:lineSpacingExtra="2sp"
+                            android:maxLines="2"
+                            android:text="Вы узнаете, как разрабатывать гибкие и высокопроизводительные серверные приложения на языке Kotlin. Преподаватели на вебинарах покажут пример того, как разрабатывается проект маркетплейса: от идеи и постановки задачи – до конечного решения"
+                            android:textAppearance="@style/description_02"
+                            android:textColor="@color/white"
+                            android:translationY="-0.97sp" />
+
+                        <TextView
+                            android:id="@+id/price_005"
+                            android:layout_width="57dp"
+                            android:layout_height="18dp"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginBottom="0dp"
+                            android:fontFamily="@font/roboto_medium"
+                            android:gravity="top"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.015"
+                            android:lineHeight="18sp"
+                            android:text="5 800 ₽"
+                            android:textAppearance="@style/price_005"
+                            android:textSize="16sp"
+                            android:textStyle="normal" />
+
+
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/title2"
+                        android:layout_width="296dp"
+                        android:layout_height="18dp"
+                        android:layout_marginBottom="72dp"
+                        android:fontFamily="@font/roboto_medium"
+                        android:gravity="top"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.015"
+                        android:lineHeight="18sp"
+                        android:lineSpacingExtra="-1sp"
+                        android:text="Python Advanced. Для продвинутых"
+                        android:textAppearance="@style/title2"
+                        android:textSize="16sp"
+                        android:textStyle="normal" />
+
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+
+    <RelativeLayout
+        android:id="@+id/navigation_"
+        android:layout_width="360dp"
+        android:layout_height="80dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="696dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/navigation_"
+        android:elevation="32dp"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <RelativeLayout
+            android:id="@+id/main05"
+            android:layout_width="109.33dp"
+            android:layout_height="80dp"
+            android:layout_alignParentLeft="true">
+
+
+            <RelativeLayout
+                android:id="@+id/icon_container"
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/icon_contai"
+                android:clipToOutline="true">
+
+
+                <RelativeLayout
+                    android:id="@+id/state_layer05"
+                    android:layout_width="64dp"
+                    android:layout_height="32dp"
+                    android:layout_centerInParent="true">
+
+
+                    <RelativeLayout
+                        android:id="@+id/icon_container_inner"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_centerInParent="true">
+
+
+                        <RelativeLayout
+                            android:id="@+id/state_layer_inner"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_centerInParent="true">
+
+
+                            <RelativeLayout
+                                android:id="@+id/house1"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_centerInParent="true">
+
+
+                                <ImageView
+                                    android:id="@+id/house"
+                                    android:layout_width="20.02dp"
+                                    android:layout_height="19dp"
+                                    android:layout_marginLeft="2dp"
+                                    android:layout_marginTop="2.01dp"
+                                    android:src="@drawable/ic_home" />
+
+                            </RelativeLayout>
+
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+
+            <TextView
+                android:id="@+id/label_text"
+                android:layout_width="109.33dp"
+                android:layout_height="16dp"
+                android:layout_below="@+id/icon_container"
+                android:layout_marginTop="4dp"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:text="Главная"
+                android:textColor="#FFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/favorite"
+            android:layout_width="109.33dp"
+            android:layout_height="80dp"
+            android:layout_centerInParent="true">
+
+            <RelativeLayout
+                android:id="@+id/icon_container_favorite"
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/icon_contai"
+                android:clipToOutline="true">
+
+
+                <RelativeLayout
+                    android:id="@+id/state_layer_favorite"
+                    android:layout_width="64dp"
+                    android:layout_height="32dp"
+                    android:layout_centerInParent="true">
+
+
+                    <RelativeLayout
+                        android:id="@+id/icon_container_favorite_inner"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_centerInParent="true">
+
+                        <RelativeLayout
+                            android:id="@+id/state_layer_favorite_inner"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_centerInParent="true">
+
+
+                            <RelativeLayout
+                                android:id="@+id/bookmark_1"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_centerInParent="true">
+
+
+                                <ImageView
+                                    android:id="@+id/vector1"
+                                    android:layout_width="16dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginLeft="4dp"
+                                    android:layout_marginTop="2.01dp"
+                                    android:src="@drawable/ic_favorite" />
+
+                            </RelativeLayout>
+
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+
+            <TextView
+                android:id="@+id/label_text_favorite"
+                android:layout_width="109.33dp"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/icon_container_favorite"
+                android:layout_marginTop="4dp"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineHeight="16sp"
+                android:maxLines="1"
+                android:text="Избранное"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/account"
+            android:layout_width="109.33dp"
+            android:layout_height="80dp"
+            android:layout_alignParentRight="true">
+
+
+            <RelativeLayout
+                android:id="@+id/icon_container_account"
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/icon_contai"
+                android:clipToOutline="true">
+
+
+                <RelativeLayout
+                    android:id="@+id/state_layer_account"
+                    android:layout_width="64dp"
+                    android:layout_height="32dp"
+                    android:layout_centerInParent="true">
+
+
+                    <RelativeLayout
+                        android:id="@+id/icon_container_account_inner"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_centerInParent="true">
+
+
+                        <RelativeLayout
+                            android:id="@+id/state_layer_account_inner"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_centerInParent="true">
+
+                            <RelativeLayout
+                                android:id="@+id/person"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_centerInParent="true">
+
+
+                                <ImageView
+                                    android:id="@+id/vector"
+                                    android:layout_width="16dp"
+                                    android:layout_height="20dp"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_marginEnd="4dp"
+                                    android:src="@drawable/ic_person" />
+
+                            </RelativeLayout>
+
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+
+            <TextView
+                android:id="@+id/label_text_account"
+                android:layout_width="109.33dp"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/icon_container_account"
+                android:layout_marginTop="4dp"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineHeight="16sp"
+                android:maxLines="1"
+                android:text="Аккаунт"
+                android:textColor="#F2F2F3"
+                android:textSize="12sp" />
+
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/gesture_bar"
+        android:layout_width="360dp"
+        android:layout_height="24dp"
+        android:layout_marginTop="776dp"
+        android:background="#24252A"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:id="@+id/handle"
+            android:layout_width="108dp"
+            android:layout_height="4dp"
+            android:layout_centerInParent="true"
+            android:background="@drawable/handle" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/status_bar01"
+        android:layout_width="360dp"
+        android:layout_height="40dp"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:background="#151515"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <RelativeLayout
+            android:id="@+id/status"
+            android:layout_width="360dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp">
+
+
+            <RelativeLayout
+                android:id="@+id/time_date"
+                android:layout_width="124dp"
+                android:layout_height="40dp"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentBottom="true"
+                android:layout_marginLeft="10dp"
+                android:layout_marginBottom="0dp">
+
+                <TextView
+                    android:id="@+id/some_id05"
+                    android:layout_width="29dp"
+                    android:layout_height="20dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginEnd="60dp"
+                    android:layout_marginBottom="10dp"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.025"
+                    android:lineHeight="20sp"
+                    android:text="9:30"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="normal" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/status_icon"
+                android:layout_width="46dp"
+                android:layout_height="52dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="90dp"
+                android:layout_toEndOf="@+id/camera">
+
+
+                <RelativeLayout
+                    android:id="@+id/wi_fi_network"
+                    android:layout_width="30dp"
+                    android:layout_height="16dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_centerVertical="true">
+
+                    <RelativeLayout
+                        android:id="@+id/wifi"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="0dp"
+                        android:clipToOutline="true">
+
+                        <View
+                            android:id="@+id/wifi_signal"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginStart="0.67dp"
+                            android:layout_marginTop="2.96dp"
+                            android:background="@drawable/wifi" />
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/signal_container"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="0dp"
+                    android:layout_toRightOf="@+id/wi_fi_network"
+                    android:clipToOutline="true">
+
+                    <ImageView
+                        android:id="@+id/vector_1"
+                        android:layout_width="13.33dp"
+                        android:layout_height="13.33dp"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginStart="1.33dp"
+                        android:layout_marginTop="1.33dp"
+                        android:background="@drawable/signal" />
+
+                </RelativeLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/battery_container"
+                    android:layout_width="16dp"
+                    android:layout_height="52dp"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginLeft="3.75dp"
+                    android:layout_toRightOf="@+id/signal_container">
+
+                    <RelativeLayout
+                        android:id="@+id/battery"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_centerInParent="true"
+                        android:clipToOutline="true">
+
+                        <View
+                            android:id="@+id/base"
+                            android:layout_width="8.5dp"
+                            android:layout_height="14.17dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginStart="0.67dp"
+                            android:layout_marginTop="2.96dp"
+                            android:background="@drawable/battery" />
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/camera"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_alignParentTop="true"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="8dp"
+                android:background="#20000000"
+                android:backgroundTint="#20000000">
+
+                <View
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_centerInParent="true"
+                    android:background="@drawable/camera" />
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

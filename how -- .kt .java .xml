@@ -1,0 +1,151 @@
+[33mcommit f64d683a178fc33179338caff74a60f5b0ebf841[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Ilya <haspo21@mail.ru>
+Date:   Mon Oct 27 19:47:09 2025 +0300
+
+    Реализовал экран "Онбординг" согласно макету и тз, добавил логику захода для экранов согласно условию тз
+
+[1mdiff --git a/.idea/gradle.xml b/.idea/gradle.xml[m
+[1mindex 97f0a8e..639c779 100644[m
+[1m--- a/.idea/gradle.xml[m
+[1m+++ b/.idea/gradle.xml[m
+[36m@@ -1,5 +1,6 @@[m
+ <?xml version="1.0" encoding="UTF-8"?>[m
+ <project version="4">[m
+[32m+[m[32m  <component name="GradleMigrationSettings" migrationVersion="1" />[m
+   <component name="GradleSettings">[m
+     <option name="linkedExternalProjectsSettings">[m
+       <GradleProjectSettings>[m
+[1mdiff --git a/app/build.gradle.kts b/app/build.gradle.kts[m
+[1mindex 478aae9..ce0be1e 100644[m
+[1m--- a/app/build.gradle.kts[m
+[1m+++ b/app/build.gradle.kts[m
+[36m@@ -42,6 +42,8 @@[m [mandroid {[m
+ }[m
+ [m
+ dependencies {[m
+[32m+[m[32m    implementation("androidx.constraintlayout:constraintlayout:2.2.0-alpha13")[m
+[32m+[m[32m    implementation("com.google.android.material:material:1.11.0")[m
+     implementation(libs.androidx.core.ktx)[m
+     implementation(libs.androidx.lifecycle.runtime.ktx)[m
+     implementation(libs.androidx.activity.compose)[m
+[36m@@ -50,6 +52,7 @@[m [mdependencies {[m
+     implementation(libs.androidx.compose.ui.graphics)[m
+     implementation(libs.androidx.compose.ui.tooling.preview)[m
+     implementation(libs.androidx.compose.material3)[m
+[32m+[m[32m    implementation(libs.androidx.appcompat)[m
+     testImplementation(libs.junit)[m
+     androidTestImplementation(libs.androidx.junit)[m
+     androidTestImplementation(libs.androidx.espresso.core)[m
+[1mdiff --git a/app/src/main/java/com/example/effectivemobile/EntryCheck.kt b/app/src/main/java/com/example/effectivemobile/EntryCheck.kt[m
+[1mnew file mode 100644[m
+[1mindex 0000000..28249aa[m
+[1m--- /dev/null[m
+[1m+++ b/app/src/main/java/com/example/effectivemobile/EntryCheck.kt[m
+[36m@@ -0,0 +1,26 @@[m
+[32m+[m[32mpackage com.example.effectivemobile[m
+[32m+[m
+[32m+[m[32mimport android.content.Intent[m
+[32m+[m[32mimport android.os.Bundle[m
+[32m+[m[32mimport androidx.appcompat.app.AppCompatActivity[m
+[32m+[m[32mimport java.io.File[m
+[32m+[m
+[32m+[m[32mclass EntryCheck : AppCompatActivity() {[m
+[32m+[m[32m    override fun onCreate(savedInstanceState: Bundle?) {[m
+[32m+[m[32m        super.onCreate(savedInstanceState)[m
+[32m+[m[32m     val oblacko = getSharedPreferences("papka", MODE_PRIVATE)[m
+[32m+[m[32m        val key = oblacko.getBoolean("key", true)[m
+[32m+[m[32m        val key2 = File(cacheDir,"key2").exists()[m
+[32m+[m[32m        if (key || !key2) {[m
+[32m+[m[32m            oblacko.edit().putBoolean("key", false).apply()[m
+[32m+[m[32m            File(cacheDir,"key2").createNewFile()[m
+[32m+[m[32m            val intent = Intent(this, OnboardingActivity::class.java)[m
+[32m+[m[32m            startActivity(intent)[m
+[32m+[m[32m        } else {[m
+[32m+[m[32m            val intent2 = Intent(this, LoginActivity::class.java)[m
+[32m+[m[32m            startActivity(intent2)[m
+[32m+[m[32m        }[m
+[32m+[m[32m        finish()[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    }[m
+[1mdiff --git a/app/src/main/java/com/example/effectivemobile/LoginActivity.kt b/app/src/main/java/com/example/effectivemobile/LoginActivity.kt[m
+[1mnew file mode 100644[m
+[1mindex 0000000..c0d518a[m
+[1m--- /dev/null[m
+[1m+++ b/app/src/main/java/com/example/effectivemobile/LoginActivity.kt[m
+[36m@@ -0,0 +1,10 @@[m
+[32m+[m[32mpackage com.example.effectivemobile[m
+[32m+[m
+[32m+[m[32mimport android.os.Bundle[m
+[32m+[m[32mimport androidx.appcompat.app.AppCompatActivity[m
+[32m+[m
+[32m+[m[32mclass LoginActivity: AppCompatActivity() {[m
+[32m+[m[32m    override fun onCreate(savedInstanceState: Bundle?) {[m
+[32m+[m[32m        super.onCreate(savedInstanceState)[m
+[32m+[m[32m    }[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/app/src/main/java/com/example/effectivemobile/MainActivity.kt b/app/src/main/java/com/example/effectivemobile/MainActivity.kt[m
+[1mindex f274c8d..2021bcf 100644[m
+[1m--- a/app/src/main/java/com/example/effectivemobile/MainActivity.kt[m
+[1m+++ b/app/src/main/java/com/example/effectivemobile/MainActivity.kt[m
+[36m@@ -1,20 +1,58 @@[m
+ package com.example.effectivemobile[m
+ [m
+[32m+[m[32mimport android.content.Intent[m
+ import android.os.Bundle[m
+[31m-import androidx.activity.ComponentActivity[m
+[31m-import androidx.activity.compose.setContent[m
+[31m-import androidx.activity.enableEdgeToEdge[m
+[31m-import androidx.compose.foundation.layout.fillMaxSize[m
+[31m-import androidx.compose.foundation.layout.padding[m
+[31m-import androidx.compose.material3.Scaffold[m
+[31m-import androidx.compose.material3.Text[m
+[31m-import androidx.compose.runtime.Composable[m
+[31m-import androidx.compose.ui.Modifier[m
+[31m-import androidx.compose.ui.tooling.preview.Preview[m
+[31m-import com.example.effectivemobile.ui.theme.EffectiveMobileTheme[m
+[32m+[m[32mimport android.widget.RelativeLayout[m
+[32m+[m[32mimport android.widget.TextView[m
+[32m+[m[32mimport androidx.appcompat.app.AppCompatActivity[m
+ [m
+[31m-class MainActivity : ComponentActivity() {[m
+[32m+[m
+[32m+[m[32mclass OnboardingActivity :  AppCompatActivity() {[m
+     override fun onCreate(savedInstanceState: Bundle?) {[m
+         super.onCreate(savedInstanceState)[m
+[32m+[m[32m        setContentView(R.layout.onbording)[m
+[32m+[m[32m        val statetext = findViewById<TextView>(R.id.title)[m
+[32m+[m[32m        val button1: RelativeLayout = findViewById(R.id.button1)[m
+[32m+[m[32m        val button2:RelativeLayout = findViewById(R.id.button2)[m
+[32m+[m[32m        val button3: RelativeLayout = findViewById(R.id.button3)[m
+[32m+[m[32m        val button4: RelativeLayout = findViewById(R.id.button4)[m
+[32m+[m[32m        val button5: RelativeLayout = findViewById(R.id.button5)[m
+[32m+[m[32m        val button6: RelativeLayout = findViewById(R.id.button6)[m
+[32m+[m[32m        val button7: RelativeLayout = findViewById(R.id.buttongif)[m
+[32m+[m[32m        val button8: RelativeLayout = findViewById(R.id.buttongif2)[m
+[32m+[m[32m        val button9:RelativeLayout = findViewById(R.id.buttongif3)[m
+[32m+[m[32m        val button10: RelativeLayout = findViewById(R.id.buttonvxod)[m
+[32m+[m[32m        val button11: RelativeLayout = findViewById(R.id.state_layer)[m
+[32m+[m[32m        val button12: RelativeLayout = findViewById(R.id.buttonff)[m
+[32m+[m[32m        val button13: RelativeLayout = findViewById(R.id.state_layer2)[m
+[32m+[m[32m        val button14: RelativeLayout = findViewById(R.id.button8)[m
+[32m+[m[32m        val button15: RelativeLayout= findViewById(R.id.button9)[m
+[32m+[m[32m        val button16: RelativeLayout = findViewById(R.id.state_layer10)[m
+[32m+[m[32m        val button17: RelativeLayout = findViewById(R.id.button11)[m
+[32m+[m[32m        val buttonvxod: RelativeLayout = findViewById(R.id.button)[m
+[32m+[m
+[32m+[m[32m        button1.setOnClickListener { }[m
+[32m+[m[32m        button2.setOnClickListener { }[m
+[32m+[m[32m        button3.setOnClickListener { }[m
+[32m+[m[32m        button4.setOnClickListener { }[m
+[32m+[m[32m        button5.setOnClickListener { }[m
+[32m+[m[32m        button6.setOnClickListener { }[m
+[32m+[m[32m        button7.setOnClickListener { }[m
+[32m+[m[32m        button8.setOnClickListener { }[m
+[32m+[m[32m        button9.setOnClickListener { }[m
+[32m+[m[32m        button10.setOnClickListener { }[m
+[32m+[m[32m        button11.setOnClickListener { }[m
+[32m+[m[32m        button12.setOnClickListener { }[m
+[32m+[m[32m        button13.setOnClickListener { }[m
+[32m+[m[32m        button14.setOnClickListener { }[m
