@@ -12,6 +12,7 @@ interface AppComponent {
 
     fun inject(activity: MainActivity)
     fun api(): CourseApi
+    fun inject(activity: FavouriteActivity)
 
 
 }
